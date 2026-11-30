@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+:root { font: 15px/1.5 system-ui, sans-serif; color: #e9ebf2; background: #151720; color-scheme: dark; }
+body { margin: 0; }
+.shell { max-width: 1400px; margin: auto; padding: 28px clamp(14px, 4vw, 54px); }
+.heading, .toolbar, .editor-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.heading { margin-bottom: 22px; }
+.brand { font-size: 22px; font-weight: 720; letter-spacing: -0.04em; }
+.brand span { color: #bfa9ff; margin-right: 6px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 260px); gap: 14px; align-items: start; }
+.editor, .timeline { background: #20232e; border: 1px solid #363a4a; border-radius: 14px; }
+.toolbar, .editor-footer { padding: 12px; }
+.toolbar > div, .history-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+button { background: #2d3140; border: 1px solid #454b5e; border-radius: 7px; color: inherit; padding: 6px 10px; font: inherit; cursor: pointer; }
+button:hover:not(:disabled) { background: #3d4357; }
+button[aria-pressed="true"] { background: #4d416c; border-color: #a990ee; }
+button:disabled { opacity: .48; cursor: default; }
+button:focus-visible, .canvas:focus-visible { outline: 3px solid #b590ff; outline-offset: 2px; }
+button.swatch { padding: 0; width: 23px; height: 23px; border-radius: 50%; border: 1px solid #ffffff55; }
+button.swatch:hover { border-color: white; }
+.canvas { width: 100%; aspect-ratio: 8 / 5; touch-action: none; background: radial-gradient(circle, #b8bac9 1px, transparent 1px) 0 0 / 17px 17px, #f2f1f6; }
+.editor-footer, .timeline p, .timeline small { color: #b8bdce; font-size: 13px; }
+.timeline { padding: 15px; }
+.timeline h1 { font-size: 16px; margin: 0 0 12px; }
+.timeline ol { list-style: none; margin: 0; padding: 0; max-height: 48vh; overflow: auto; }
+.timeline li { display: grid; padding: 8px 2px; border-top: 1px solid #363a4a; }
+.timeline .pending { color: #c6adf4; }
+.objects { border-top: 1px solid #363a4a; margin-top: 14px; padding-top: 12px; }
+.objects summary { cursor: pointer; }
+.objects > div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.objects button { font-size: 13px; }
+@media (max-width: 790px) { .workspace { grid-template-columns: 1fr; } }
